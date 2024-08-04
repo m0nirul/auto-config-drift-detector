@@ -1,0 +1,15 @@
+# Compiled files
+/target/
+
+# Rust cargo files
+/.cargo/
+
+# Environment variables
+.env
+.env.*
+
+# Logs
+*.log
+
+# MacOS specific files
+.DS_Store

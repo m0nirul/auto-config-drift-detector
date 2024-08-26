@@ -1,2 +1,3 @@
-// This file is intentionally left empty.
-// You can add shared functionality or modules here.
+pub mod detector;
+
+pub use detector::ConfigDriftDetector;

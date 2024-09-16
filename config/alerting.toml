@@ -1,0 +1,10 @@
+[alerting]
+
+[alerting.email]
+enabled = true
+smtp_server = "smtp.example.com"
+sender = "noreply@example.com"
+
+[alerting.slack]
+enabled = false
+webhook_url = ""

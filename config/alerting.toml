@@ -1,10 +1,23 @@
 [alerting]
 
-[alerting.email]
-enabled = true
-smtp_server = "smtp.example.com"
-sender = "noreply@example.com"
+[alerting.channels]
 
-[alerting.slack]
+[alerting.channels.email]
 enabled = false
-webhook_url = ""
+
+[alerting.channels.slack]
+enabled = false
+
+[alerting.channels.sms]
+enabled = false
+
+[alerting.thresholds]
+
+[alerting.thresholds.high]
+value = 90
+
+[alerting.thresholds.medium]
+value = 70
+
+[alerting.thresholds.low]
+value = 50

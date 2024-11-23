@@ -1,40 +1,27 @@
 use serde::Deserialize;
-use std::fs;
-use std::path::Path;
 
 #[derive(Deserialize, Debug)]
-struct AlertingConfig {
-    channels: Channels,
-    thresholds: Thresholds,
+pub struct AlertingConfig {
+    pub channels: Vec<String>,
+    pub email: EmailConfig,
+    pub slack: SlackConfig,
 }
 
 #[derive(Deserialize, Debug)]
-struct Channels {
-    email: ChannelConfig,
-    slack: ChannelConfig,
-    sms: ChannelConfig,
+pub struct EmailConfig {
+    pub enabled: bool,
+    pub from: String,
 }
 
 #[derive(Deserialize, Debug)]
-struct ChannelConfig {
-    enabled: bool,
+pub struct SlackConfig {
+    pub enabled: bool,
+    pub webhook_url: String,
+    pub channel: String,
 }
 
-#[derive(Deserialize, Debug)]
-struct Thresholds {
-    high: Threshold,
-    medium: Threshold,
-    low: Threshold,
-}
-
-#[derive(Deserialize, Debug)]
-struct Threshold {
-    value: u8,
-}
-
-pub fn load_alerting_config(path: &str) -> Result<AlertingConfig, Box<dyn std::error::Error>> {
-    let config_path = Path::new(path).join("alerting.toml");
-    let config_content = fs::read_to_string(config_path)?;
-    let config: AlertingConfig = toml::from_str(&config_content)?;
-    Ok(config)
+impl AlertingConfig {
+    pub fn new() -> Self {
+        toml::from_str(include_str!("../config/alerting.toml")).expect("Failed to load alerting config")
+    }
 }

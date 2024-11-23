@@ -1,23 +1,13 @@
 [alerting]
 
-[alerting.channels]
+# Notification channels
+channels = ["email", "slack"]
 
-[alerting.channels.email]
-enabled = false
+[alerting.email]
+enabled = true
+from = "noreply@yourcompany.com"
 
-[alerting.channels.slack]
-enabled = false
-
-[alerting.channels.sms]
-enabled = false
-
-[alerting.thresholds]
-
-[alerting.thresholds.high]
-value = 90
-
-[alerting.thresholds.medium]
-value = 70
-
-[alerting.thresholds.low]
-value = 50
+[alerting.slack]
+enabled = true
+webhook_url = "https://hooks.slack.com/services/..."
+channel = "#ops-alerts"

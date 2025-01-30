@@ -1,3 +1,5 @@
 pub mod detector;
+pub mod config;
+pub mod alerting;
 
-pub use detector::ConfigDriftDetector;
+pub use alerting::send_alert;

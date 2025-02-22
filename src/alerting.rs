@@ -1,26 +1,34 @@
-use serde::{Deserialize, Serialize};
+use crate::config::AlertConfig;
 use std::fmt;
 
-#[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct Alert {
     pub message: String,
-    pub severity: Severity,
+    pub level: AlertLevel,
 }
 
-#[derive(Debug, Serialize, Deserialize, Clone)]
-pub enum Severity {
+#[derive(Debug, Clone, PartialEq)]
+pub enum AlertLevel {
     Info,
     Warning,
-    Critical,
+    Error,
 }
 
-impl fmt::Display for Severity {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{:?}", self)
+impl Alert {
+    pub fn new(message: &str, level: AlertLevel) -> Self {
+        Alert {
+            message: message.to_string(),
+            level,
+        }
     }
 }
 
-pub fn send_alert(alert: Alert) {
-    // Logic to send alert
-    println!("Sending alert: {}", alert.message);
+impl fmt::Display for Alert {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "{}: {}", self.level, self.message)
+    }
+}
+
+pub fn send_alert(alert: Alert, config: &AlertConfig) {
+    // Placeholder for actual alerting logic
+    println!("Sending alert: {}", alert);
 }

@@ -1,3 +1,4 @@
 pub mod email;
-pub mod sms;
-pub mod webhook;
+pub mod service;
+
+pub use service::AlertingService;

@@ -1,17 +1,16 @@
-use crate::config::AlertingConfig;
-use crate::alerting::email::EmailAlert;
+use crate::config::AlertConfig;
 
-pub struct AlertingService {
-    config: AlertingConfig,
+pub struct ServiceAlert {
+    config: AlertConfig,
 }
 
-impl AlertingService {
-    pub fn new(config: AlertingConfig) -> Self {
+impl ServiceAlert {
+    pub fn new(config: AlertConfig) -> Self {
         Self { config }
     }
 
-    pub fn send_alert(&self, message: &str) {
-        let email_alert = EmailAlert::new(self.config.email_config.clone());
-        email_alert.send(message);
+    pub fn send(&self) {
+        // Implementation for sending service alerts
+        println!("Sending service alert with config: {:?}", self.config);
     }
 }

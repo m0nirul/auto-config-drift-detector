@@ -1,5 +1,5 @@
 pub mod email;
 pub mod service;
-
-pub use email::EmailAlert;
-pub use service::ServiceAlert;
+pub trait Notifier {
+    fn send_notification(&self, message: &str) -> Result<(), Box<dyn std::error::Error>>;
+}
